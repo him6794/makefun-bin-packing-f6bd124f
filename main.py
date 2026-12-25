@@ -104,11 +104,15 @@ def solve_one(items_in, cap):
         for i in range(len(rest) - 1, -1, -1):
             suf[i] = suf[i + 1] + rest[i]
 
+        all_bits = (1 << len(rest)) - 1
         def close(mask):
-            new_rem = tuple(
-                v for j, v in enumerate(rest) if not (mask >> j) & 1
-            )
-            search(new_rem, used + 1)
+            inv = ~mask & all_bits
+            new_rem = []
+            while inv:
+                jb = inv & -inv
+                inv ^= jb
+                new_rem.append(rest[jb.bit_length() - 1])
+            search(tuple(new_rem), used + 1)
 
         def fill(i, load, mask):
             if best[0] <= lb:
