@@ -121,21 +121,21 @@ def solve_one(items_in, cap):
                 new_rem.append(rest[jb.bit_length() - 1])
             search(tuple(new_rem), used + 1)
 
-        def fill(i, load, mask):
-            if best[0] <= lb:
+        def fill(i, load, mask, _rest=rest, _cap=cap, _best=best, _lb=lb, _suf=suf):
+            if _best[0] <= _lb:
                 return
-            if i >= len(rest):
+            if i >= len(_rest):
                 close(mask)
                 return
-            if load + suf[i] <= cap:
+            if load + _suf[i] <= _cap:
                 # every remaining candidate fits: one forced close
-                close(mask | (((1 << (len(rest) - i)) - 1) << i))
+                close(mask | (((1 << (len(_rest) - i)) - 1) << i))
                 return
-            size = rest[i]
+            size = _rest[i]
             # include branch: skip when the previous equal-size candidate
             # was excluded (the two copies are interchangeable)
-            if load + size <= cap and not (
-                i > 0 and rest[i - 1] == size and not (mask >> (i - 1)) & 1
+            if load + size <= _cap and not (
+                i > 0 and _rest[i - 1] == size and not (mask >> (i - 1)) & 1
             ):
                 fill(i + 1, load + size, mask | (1 << i))
             # exclude branch
