@@ -129,10 +129,7 @@ def solve_one(items_in, cap):
                 return
             if load + suf[i] <= cap:
                 # every remaining candidate fits: one forced close
-                full = mask
-                for j in range(i, len(rest)):
-                    full |= 1 << j
-                close(full)
+                close(mask | (((1 << (len(rest) - i)) - 1) << i))
                 return
             size = rest[i]
             # include branch: skip when the previous equal-size candidate
