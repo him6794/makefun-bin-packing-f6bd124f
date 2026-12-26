@@ -112,14 +112,14 @@ def solve_one(items_in, cap):
             suf_cache[rem] = suf
 
         all_bits = (1 << len(rest)) - 1
-        def close(mask):
-            inv = ~mask & all_bits
+        def close(mask, _rest=rest, _ab=all_bits, _search=search, _used=used):
+            inv = ~mask & _ab
             new_rem = []
             while inv:
                 jb = inv & -inv
                 inv ^= jb
-                new_rem.append(rest[jb.bit_length() - 1])
-            search(tuple(new_rem), used + 1)
+                new_rem.append(_rest[jb.bit_length() - 1])
+            _search(tuple(new_rem), _used + 1)
 
         def fill(i, load, mask, _rest=rest, _cap=cap, _best=best, _lb=lb, _suf=suf):
             if _best[0] <= _lb:
