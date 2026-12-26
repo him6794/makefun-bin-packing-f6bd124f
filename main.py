@@ -57,10 +57,13 @@ def _lower_bound(items, cap):
             cand = big + -(-overflow // cap)
             if cand > lb:
                 lb = cand
-    # at most two items > cap/3 share a bin
-    cand = -(-(big + third) // 2)
-    if cand > lb:
-        lb = cand
+    if big > lb:
+        lb = big
+    # third items: at most one per big-item bin, at most two per other bin
+    if third > big:
+        cand = big + -(-(third - big) // 2)
+        if cand > lb:
+            lb = cand
     return lb
 
 
@@ -77,6 +80,7 @@ def solve_one(items_in, cap):
     best = [ub]
     seen = {}  # remaining tuple -> smallest `used` already explored
     lb_cache = {}
+    suf_cache = {}
 
     def lb_of(rem):
         v = lb_cache.get(rem)
@@ -100,9 +104,12 @@ def solve_one(items_in, cap):
         seen[rem] = used
         first = rem[0]
         rest = rem[1:]
-        suf = [0] * (len(rest) + 1)
-        for i in range(len(rest) - 1, -1, -1):
-            suf[i] = suf[i + 1] + rest[i]
+        suf = suf_cache.get(rem)
+        if suf is None:
+            suf = [0] * (len(rest) + 1)
+            for i in range(len(rest) - 1, -1, -1):
+                suf[i] = suf[i + 1] + rest[i]
+            suf_cache[rem] = suf
 
         all_bits = (1 << len(rest)) - 1
         def close(mask):
