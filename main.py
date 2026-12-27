@@ -121,8 +121,7 @@ def solve_one(items_in, cap):
                 new_rem.append(_rest[jb.bit_length() - 1])
             _search(tuple(new_rem), _used + 1)
 
-        def fill(i, load, mask, _rest=rest, _cap=cap, _best=best, _lb=lb, _suf=suf):
-            _nr = len(_rest)
+        def fill(i, load, mask, _rest=rest, _cap=cap, _best=best, _lb=lb, _suf=suf, _nr=len(rest)):
             if _best[0] <= _lb:
                 return
             if i >= _nr:
