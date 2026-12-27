@@ -122,19 +122,20 @@ def solve_one(items_in, cap):
             _search(tuple(new_rem), _used + 1)
 
         def fill(i, load, mask, _rest=rest, _cap=cap, _best=best, _lb=lb, _suf=suf):
+            _nr = len(_rest)
             if _best[0] <= _lb:
                 return
-            if i >= len(_rest):
+            if i >= _nr:
                 close(mask)
                 return
             if load + _suf[i] <= _cap:
                 # every remaining candidate fits: one forced close
-                close(mask | (((1 << (len(_rest) - i)) - 1) << i))
+                close(mask | (((1 << (_nr - i)) - 1) << i))
                 return
             # skip candidates that cannot fit in the remaining space
-            while i < len(_rest) and load + _rest[i] > _cap:
+            while i < _nr and load + _rest[i] > _cap:
                 i += 1
-            if i >= len(_rest):
+            if i >= _nr:
                 close(mask)
                 return
             size = _rest[i]
