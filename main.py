@@ -122,15 +122,15 @@ def solve_one(items_in, cap):
             if i >= _nr:
                 close(mask)
                 return
-            if load + _suf[i] <= _cap:
-                # every remaining candidate fits: one forced close
-                close(mask | (((1 << (_nr - i)) - 1) << i))
-                return
             # skip candidates that cannot fit in the remaining space
             while i < _nr and load + _rest[i] > _cap:
                 i += 1
             if i >= _nr:
                 close(mask)
+                return
+            if load + _suf[i] <= _cap:
+                # every remaining candidate fits: one forced close
+                close(mask | (((1 << (_nr - i)) - 1) << i))
                 return
             size = _rest[i]
             # include branch: skip when the previous equal-size candidate
