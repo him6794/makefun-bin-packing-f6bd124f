@@ -135,7 +135,7 @@ def solve_one(items_in, cap):
             size = _rest[i]
             # include branch: skip when the previous equal-size candidate
             # was excluded (the two copies are interchangeable)
-            if load + size <= _cap and not (
+            if not (
                 i > 0 and _rest[i - 1] == size and not (mask >> (i - 1)) & 1
             ):
                 fill(i + 1, load + size, mask | (1 << i))
