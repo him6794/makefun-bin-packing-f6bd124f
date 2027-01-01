@@ -138,12 +138,13 @@ def solve_one(items_in, cap):
                 close(mask | (((1 << (_nr - i)) - 1) << i))
                 return
             size = _rest[i]
+            bit = 1 << i
             # include branch: skip when the previous equal-size candidate
             # was excluded (the two copies are interchangeable)
             if not (
                 i > 0 and _rest[i - 1] == size and not (mask >> (i - 1)) & 1
             ):
-                fill(i + 1, load + size, mask | (1 << i))
+                fill(i + 1, load + size, mask | bit)
             # exclude branch
             fill(i + 1, load, mask)
 
