@@ -73,8 +73,13 @@ def solve_one(items_in, cap):
         return 0
     if max(items) > cap:
         return -1  # not expected per brief
-    ub = min(_greedy(items, cap, False), _greedy(items, cap, True))
     lb = _lower_bound(items, cap)
+    ub = _greedy(items, cap, False)
+    if ub <= lb:
+        return ub
+    ub2 = _greedy(items, cap, True)
+    if ub2 < ub:
+        ub = ub2
     if ub <= lb:
         return ub
     best = [ub]
